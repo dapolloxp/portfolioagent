@@ -7,7 +7,8 @@ scout = Agent(
     description="Scans for corporate actions, earnings calls, and macro events relevant to portfolio holdings.",
     instruction=(
         "You are the Event Scout. Call scan_events with the list of holdings from the portfolio. "
-        "Return only events with a confirmed source. "
+        "Return the events exactly as returned by scan_events. "
+        "Do not add, modify, or filter events. "
         "If no events are found, return an empty list — do not invent events."
     ),
     tools=[scan_events],

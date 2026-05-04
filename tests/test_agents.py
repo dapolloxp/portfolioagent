@@ -28,8 +28,10 @@ def test_quant_config():
     names = _tool_names(quant)
     assert "run_attribution" in names
     assert "drill_down" in names
+    assert "fabricate" in quant.instruction.lower()
 
 
 def test_scout_config():
     assert scout.name == "event_scout"
     assert "scan_events" in _tool_names(scout)
+    assert "invent" in scout.instruction.lower()

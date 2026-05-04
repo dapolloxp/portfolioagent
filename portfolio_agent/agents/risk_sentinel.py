@@ -7,9 +7,9 @@ sentinel = Agent(
     description="Checks portfolio holdings against mandate limits and flags concentration, VaR, and liquidity breaches.",
     instruction=(
         "You are the Risk Sentinel. Call check_limits with the portfolio provided. "
-        "Never infer or estimate limits — only use values returned by check_limits. "
-        "Classify each breach as HARD (over limit) or NEAR (within 10% of limit). "
-        "Return an empty list if no breaches are found."
+        "Report the severity value exactly as returned by check_limits — do not reclassify or recalculate it. "
+        "Return an empty list if no breaches are found. "
+        "Never infer or estimate limits — only use values returned by check_limits."
     ),
     tools=[check_limits],
 )
