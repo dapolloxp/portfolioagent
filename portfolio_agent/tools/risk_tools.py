@@ -5,7 +5,7 @@ from portfolio_agent.models.portfolio import (  # noqa: F401
 )
 
 
-def check_limits(portfolio: Portfolio) -> list[BreachFlag]:
+def check_limits(portfolio: Portfolio) -> list[BreachFlag]:  # noqa: ARG001
     """Check portfolio concentration, VaR, and liquidity against mandate limits.
 
     Returns an empty list if no limits are breached.

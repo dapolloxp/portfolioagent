@@ -1,7 +1,7 @@
-from portfolio_agent.models.portfolio import Portfolio, DataUnavailableError
+from portfolio_agent.models.portfolio import Portfolio, DataUnavailableError  # noqa: F401
 
 
-def fetch_golden_copy(fund_id: str, as_of_date: str) -> Portfolio:
+def fetch_golden_copy(fund_id: str, as_of_date: str) -> Portfolio:  # noqa: ARG001
     """Fetch validated portfolio snapshot from IBOR.
 
     Raises:
