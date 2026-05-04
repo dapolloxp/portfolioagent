@@ -49,7 +49,12 @@ def test_breach_flag_instantiation():
         severity="HARD",
     )
     assert b.rule == "TECH_CONCENTRATION"
-    assert b.severity in ("HARD", "NEAR")
+    assert b.current == 0.22
+    assert b.limit == 0.20
+    assert b.severity == "HARD"
+
+    b_near = BreachFlag(rule="LIQUIDITY", current=0.09, limit=0.10, severity="NEAR")
+    assert b_near.severity == "NEAR"
 
 
 def test_attribution_report_drill_down_defaults_none():

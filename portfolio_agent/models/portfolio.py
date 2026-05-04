@@ -1,4 +1,5 @@
-from dataclasses import dataclass
+from dataclasses import dataclass, field
+from typing import Literal
 
 
 class DataUnavailableError(Exception):
@@ -28,7 +29,7 @@ class BreachFlag:
     rule: str
     current: float
     limit: float
-    severity: str  # "HARD" | "NEAR"
+    severity: Literal["HARD", "NEAR"]
 
 
 @dataclass
@@ -36,4 +37,4 @@ class AttributionReport:
     top_contributors: list[dict]
     top_detractors: list[dict]
     factor_exposures: dict
-    drill_down: dict | None  # populated only when breach drill-down is requested
+    drill_down: dict | None = field(default=None)  # populated only when breach drill-down is requested
