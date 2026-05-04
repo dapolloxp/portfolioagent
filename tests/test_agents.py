@@ -35,3 +35,17 @@ def test_scout_config():
     assert scout.name == "event_scout"
     assert "scan_events" in _tool_names(scout)
     assert "invent" in scout.instruction.lower()
+
+
+def test_orchestrator_config():
+    from portfolio_agent.agent import root_agent
+    assert root_agent.name == "orchestrator"
+    names = _tool_names(root_agent)
+    assert "data_librarian" in names
+    assert "risk_sentinel" in names
+    assert "quant_analyst" in names
+    assert "event_scout" in names
+    assert "FETCH" in root_agent.instruction
+    assert "ANALYZE" in root_agent.instruction
+    assert "SYNTHESIZE" in root_agent.instruction
+    assert "Never fabricate" in root_agent.instruction
