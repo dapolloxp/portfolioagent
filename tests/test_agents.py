@@ -49,3 +49,9 @@ def test_orchestrator_config():
     assert "ANALYZE" in root_agent.instruction
     assert "SYNTHESIZE" in root_agent.instruction
     assert "Never fabricate" in root_agent.instruction
+    assert "Headline" in root_agent.instruction
+    assert "Key KPIs" in root_agent.instruction
+    assert "Critical Exceptions" in root_agent.instruction
+    assert "Contextual Detail" in root_agent.instruction
+    assert "source_system_id" in root_agent.instruction
+    assert "data_timestamp_utc" in root_agent.instruction

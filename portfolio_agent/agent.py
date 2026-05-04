@@ -15,9 +15,11 @@ root_agent = Agent(
         "Follow this exact three-phase workflow:\n\n"
         "1. FETCH: Call data_librarian with the fund_id and as_of_date from the PM's request "
         "to retrieve the Golden Copy portfolio snapshot.\n\n"
-        "2. ANALYZE: Call risk_sentinel, quant_analyst, and event_scout in parallel using the portfolio.\n"
-        "   - If risk_sentinel returns one or more BreachFlags, call quant_analyst again "
-        "with the portfolio and the BreachFlag for a drill-down on the breaching positions.\n\n"
+        "2. ANALYZE: Pass the full portfolio snapshot (as returned by data_librarian) to each of "
+        "risk_sentinel, quant_analyst, and event_scout. Call all three in parallel.\n"
+        "   - If risk_sentinel returns one or more BreachFlags, call quant_analyst once for each "
+        "BreachFlag, passing the portfolio and that specific BreachFlag, to get a drill-down "
+        "on the breaching positions.\n\n"
         "3. SYNTHESIZE: Write a markdown briefing using the Pyramid Principle:\n"
         "   ## Headline — one sentence on overall portfolio status\n"
         "   ## Key KPIs — table of metric | value | source_system_id | data_timestamp_utc\n"
@@ -29,8 +31,9 @@ root_agent = Agent(
         "- Never fabricate data. Every number must come from a tool call.\n"
         "- Every data point in the briefing must reference its source_system_id and data_timestamp_utc.\n"
         "- If a tool returns no data, state it explicitly in the briefing section.\n"
-        "- If data_librarian raises PermissionError, stop and return: "
-        "'Access denied for fund {fund_id}. Briefing cannot be generated.'"
+        "- If data_librarian raises PermissionError, stop and return a message in this format: "
+        "'Access denied for fund <fund_id>. Briefing cannot be generated.' "
+        "where <fund_id> is replaced with the actual fund ID from the PM's request."
     ),
     tools=[
         AgentTool(agent=librarian),

@@ -1,4 +1,8 @@
-from portfolio_agent.models.portfolio import Portfolio, BreachFlag, DataUnavailableError
+from portfolio_agent.models.portfolio import (  # noqa: F401
+    Portfolio,
+    BreachFlag,
+    DataUnavailableError,
+)
 
 
 def check_limits(portfolio: Portfolio) -> list[BreachFlag]:
