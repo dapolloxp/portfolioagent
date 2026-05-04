@@ -1,5 +1,5 @@
 from dataclasses import dataclass, field
-from typing import Literal
+from typing import Literal, TypedDict
 
 
 class DataUnavailableError(Exception):
@@ -38,3 +38,8 @@ class AttributionReport:
     top_detractors: list[dict]
     factor_exposures: dict
     drill_down: dict | None = field(default=None)  # populated only when breach drill-down is requested
+
+
+class DrillDownResult(TypedDict):
+    positions: list[str]
+    explanation: str

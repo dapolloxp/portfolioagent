@@ -1,10 +1,4 @@
-from portfolio_agent.models.portfolio import Portfolio, BreachFlag, AttributionReport, DataUnavailableError  # noqa: F401
-from typing import TypedDict
-
-
-class DrillDownResult(TypedDict):
-    positions: list[str]
-    explanation: str
+from portfolio_agent.models.portfolio import Portfolio, BreachFlag, AttributionReport, DataUnavailableError, DrillDownResult  # noqa: F401
 
 
 def run_attribution(portfolio: Portfolio) -> AttributionReport:  # noqa: ARG001
