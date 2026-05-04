@@ -1,4 +1,10 @@
-from portfolio_agent.models.portfolio import Portfolio, BreachFlag, AttributionReport
+from portfolio_agent.models.portfolio import Portfolio, BreachFlag, AttributionReport, DataUnavailableError
+from typing import TypedDict
+
+
+class DrillDownResult(TypedDict):
+    positions: list[str]
+    explanation: str
 
 
 def run_attribution(portfolio: Portfolio) -> AttributionReport:
@@ -11,7 +17,7 @@ def run_attribution(portfolio: Portfolio) -> AttributionReport:
     raise NotImplementedError
 
 
-def drill_down(portfolio: Portfolio, breach: BreachFlag) -> dict:
+def drill_down(portfolio: Portfolio, breach: BreachFlag) -> DrillDownResult:
     """Identify specific positions driving a mandate limit breach.
 
     Returns a dict with keys: 'positions' (list), 'explanation' (str).
